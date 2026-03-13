@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Student Utility Web App</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    font-family:'Poppins',sans-serif;
+    margin:0;
+    padding:20px;
+    background:#f4f6f9;
+    transition:0.3s;
+}
+h1{text-align:center;margin-bottom:20px;}
+.card{
+    background:white;
+    padding:20px;
+    margin:20px auto;
+    max-width:500px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+input{
+    width:95%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+button{
+    padding:10px 15px;
+    border:none;
+    background:#4CAF50;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    margin:5px;
+}
+button:hover{background:#2e7d32;}
+.badge{
+    padding:5px 10px;
+    border-radius:5px;
+    color:white;
+    font-weight:bold;
+}
+.success{background:green;}
+.fail{background:red;}
+.dark{
+    background:#1e1e1e;
+    color:white;
+}
+.dark .card{
+    background:#2c2c2c;
+}
+@media(max-width:600px){
+    .card{width:95%;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Smart Student Utility Web App</h1>
+<button onclick="toggleMode()">🌙 Toggle Dark/Light</button>
+
+<!-- 1️⃣ Student Grade Calculator -->
+<section class="card">
+<h2>Student Grade Calculator</h2>
+<input type="text" id="studentName" placeholder="Student Name">
+
+<div id="marksContainer">
+<input type="number" placeholder="Subject 1">
+<input type="number" placeholder="Subject 2">
+<input type="number" placeholder="Subject 3">
+<input type="number" placeholder="Subject 4">
+<input type="number" placeholder="Subject 5">
+</div>
+
+<button onclick="calculateGrade()">Calculate</button>
+<button onclick="resetForm()">Reset</button>
+
+<div id="gradeResult"></div>
+</section>
+
+<!-- 2️⃣ Palindrome Checker -->
+<section class="card">
+<h2>Palindrome Checker</h2>
+<input type="text" id="palInput" placeholder="Enter word">
+<p id="charCount">Characters: 0</p>
+<button onclick="checkPalindrome()">Check</button>
+<div id="palResult"></div>
+</section>
+
+<!-- 3️⃣ Number Analyzer -->
+<section class="card">
+<h2>Number Analyzer</h2>
+<input type="number" id="numInput" placeholder="Enter number">
+<button onclick="analyzeNumber()">Analyze</button>
+<div id="numResult"></div>
+<div id="numList"></div>
+</section>
+
+<!-- 4️⃣ Login Validation -->
+<section class="card">
+<h2>Login Validation</h2>
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<div id="loginResult"></div>
+</section>
+
+<script>
+
+// Dark Mode
+function toggleMode(){
+    document.body.classList.toggle("dark");
+}
+
+// Character Counter
+document.getElementById("palInput").addEventListener("input",function(){
+    document.getElementById("charCount").innerText=
+        "Characters: "+this.value.length;
+});
+
+// 1️⃣ Grade Calculator
+function calculateGrade(){
+
+    let name=document.getElementById("studentName").value;
+    let inputs=document.querySelectorAll("#marksContainer input");
+
+    let marks=[];
+    let total=0;
+
+    for(let i=0;i<inputs.length;i++){
+        let mark=parseInt(inputs[i].value);
+        marks.push(mark);
+        total+=mark;
+    }
+
+    let average=total/marks.length;
+    let grade="";
+
+    if(average>=90) grade="A+";
+    else if(average>=75) grade="A";
+    else if(average>=60) grade="B";
+    else if(average>=50) grade="C";
+    else grade="Fail";
+
+    document.getElementById("gradeResult").innerHTML=
+    `Name: ${name}<br>
+     Total: ${total}<br>
+     Average: ${average.toFixed(2)}<br>
+     Grade: <span class="badge ${grade==="Fail"?"fail":"success"}">${grade}</span>`;
+}
+
+function resetForm(){
+    location.reload();
+}
+
+// 2️⃣ Palindrome
+function checkPalindrome(){
+    let word=document.getElementById("palInput").value;
+    let reversed="";
+
+    for(let i=word.length-1;i>=0;i--){
+        reversed+=word[i];
+    }
+
+    if(word===reversed)
+        document.getElementById("palResult").innerText="Palindrome";
+    else
+        document.getElementById("palResult").innerText="Not Palindrome";
+}
+
+// 3️⃣ Number Analyzer
+function analyzeNumber(){
+    let num=parseInt(document.getElementById("numInput").value);
+    let result="";
+
+    if(num%2===0) result+="Even<br>";
+    else result+="Odd<br>";
+
+    if(num>0) result+="Positive<br>";
+    else if(num<0) result+="Negative<br>";
+    else result+="Zero<br>";
+
+    document.getElementById("numResult").innerHTML=result;
+
+    // Bonus: print 1 to number
+    let list="";
+    for(let i=1;i<=num;i++){
+        list+=i+" ";
+    }
+    document.getElementById("numList").innerText=list;
+}
+
+// 4️⃣ Login
+function login(){
+    let user=document.getElementById("username").value;
+    let pass=document.getElementById("password").value;
+
+    if(user==="admin" && pass==="12345")
+        document.getElementById("loginResult").innerText="Login Successful";
+    else
+        document.getElementById("loginResult").innerText="Invalid Credentials";
+}
+
+</script>
+</body>
+</html>
